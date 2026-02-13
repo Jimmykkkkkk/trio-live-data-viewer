@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trio API Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    pre {
+      margin-top: 20px;
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Trio API Dashboard</h1>
+  <p>Click the button below to fetch data from the Trio API.</p>
+
+  <button id="fetchBtn">Fetch Data</button>
+
+  <!-- Where the API response will be displayed -->
+  <pre id="output">No data yet.</pre>
+
+  <script>
+    /*********************************************************
+     * CONFIGURATION
+     *********************************************************/
+
+    // 🔑 Replace this with your real Trio API key
+    const TRIO_API_KEY = "QZIbniK8fdVhc6Maiq7rZ";
+
+    // 🌐 Replace this with the actual Trio API endpoint you want to call
+    const TRIO_API_ENDPOINT = "https://api.trio.example/v1/data";
+
+    /*********************************************************
+     * API CALL LOGIC
+     *********************************************************/
+
+    async function fetchTrioData() {
+      const output = document.getElementById("output");
+      output.textContent = "Loading...";
+
+      try {
+        const response = await fetch(TRIO_API_ENDPOINT, {
+          method: "GET",
+          headers: {
+            // Most APIs use Authorization headers
+            "Authorization": `Bearer ${TRIO_API_KEY}`,
+            "Content-Type": "application/json"
+          }
+        });
+
+        // Convert response to JSON
+        const data = await response.json();
+
+        // Pretty-print JSON on the page
+        output.textContent = JSON.stringify(data, null, 2);
+
+      } catch (error) {
+        // Display errors clearly
+        output.textContent = "Error fetching data:\n" + error.message;
+      }
+    }
+
+    /*********************************************************
+     * EVENT LISTENER
+     *********************************************************/
+
+    document
+      .getElementById("fetchBtn")
+      .addEventListener("click", fetchTrioData);
+  </script>
+
+</body>
+</html>
